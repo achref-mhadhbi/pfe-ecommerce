@@ -1,0 +1,21 @@
+a{
+  text-decoration: none;
+}
+
+
+.function-link:hover .mat-icon {
+  transition: transform 0.5s ease-in;
+  transform: rotate(360deg);
+}
+.function-link {
+  position: relative;
+}
+
+
+.function-link:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+

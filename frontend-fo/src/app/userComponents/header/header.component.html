@@ -1,0 +1,377 @@
+<header id="header" class="header header-style-">
+  <div class="container-fluid">
+    <div class="row">
+      <div
+        class=""
+        style="
+          height: 50px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-left: 0;
+          background-color: #f2f2f2;
+        "
+      >
+        <div>
+          <div class="animated-div">
+            <span class="moving-text"
+              >Bienvenue Chez By Byms: Votre partenaire de pointe</span
+            >
+          </div>
+        </div>
+        <div style="font-size: 15px; font-weight: bold; color: #000000">
+          <span
+            ><i class="fa fa-envelope-o" aria-hidden="true"></i> byms@planet.tn
+            | commercial@byms.com.tn
+          </span>
+        </div>
+        <div style="font-size: 15px; font-weight: bold; color: #000000">
+          <span
+            ><i class="fa fa-map-marker" aria-hidden="true"></i> 9. rue du
+            plastic - Sidi Rezig 2033 Megrine Tunisie
+          </span>
+        </div>
+      </div>
+
+      <div class="container" style="display: flex">
+        <div class="mid-section main-info-area">
+          <div class="wrap-logo-top left-section">
+            <a href="index.html" class="link-to-home"
+              ><img
+                src="assets/images/logo.png"
+                alt="mercado"
+                style="width: 120px; margin-left: 20px"
+                routerLink="home"
+            /></a>
+          </div>
+
+          <div class="wrap-search center-section">
+            <div class="wrap-search-form" style="border: 2px solid #bc012c">
+              <form action="#" id="form-search-top" name="form-search-top">
+                <input
+                  type="text"
+                  name="search"
+                  value=""
+                  placeholder="Rechercher..."
+                />
+                <button
+                  form="form-search-top"
+                  type="button"
+                  style="background-color: #bc012c"
+                >
+                  <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+                <div class="wrap-list-cate">
+                  <input
+                    type="hidden"
+                    name="product-cate"
+                    value="0"
+                    id="product-cate"
+                  />
+                  <a
+                  
+                    class="link-control"
+                    style="
+                      font-size: 10px;
+                      color: #000000b8;
+                      font-weight: bold;
+                      text-decoration-line: none;
+                    "
+                    >Par fournisseur</a
+                  >
+                  <ul class="list-cate"  >
+                    <li class="level-0">Tous les fournisseurs</li>
+                    <li *ngFor="let f of fournisseurs"
+                      class="level-1"
+                      style="font-weight: bold"
+                    >
+                      {{f.nom}}
+                    </li>
+                    
+                    
+                  </ul>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="wrap-icon right-section">
+            <div style="display: flex; align-items: center">
+              <div style="display: flex; align-items: center">
+                <button
+                  mat-button
+                  class="menu-item"
+                  [matMenuTriggerFor]="favoris"
+                >
+                  <div style="display: flex; align-items: center">
+                    <mat-icon>favorite</mat-icon>
+                    <div class="left-info">
+                      <div
+                        class="index"
+                        style="
+                          width: 20px;
+                          height: 20px;
+                          position: relative;
+                          border-radius: 50%;
+                          bottom: 10px;
+                          right: 10px;
+                          background-color: #bc012c;
+                          color: white;
+                          font-size: 12px;
+                        "
+                      >
+                        {{numProduitFavoris}}
+                      </div>
+                    </div>
+                    <div>Favoris</div>
+                  </div>
+                </button>
+              </div>
+              <mat-menu #favoris="matMenu">
+                <button mat-menu-item *ngFor="let p of produitInFavoris">
+                  <div
+                    class="row"
+                    style="display: flex; align-items: center; height: 80px"
+                  >
+                    <div class="col-4">
+                      <img
+                        [src]="p.image"
+                        alt=""
+                        width="100%"
+                        height="100%"
+                        
+                      />
+                    </div>
+                    <div class="col-4" style="height: 120px;" >
+                      <div>
+                        <h4 style="margin-bottom: 0;width: 120px;height: 40px;">{{p.nom}}</h4>
+                      <p style="font-size: 16px; margin-bottom: 0">
+                        {{p.fournisseur.nom}}
+                      </p>
+                      <p>{{p.prix_vente_ht+p.prix_vente_ht*p.tva}} DT</p>
+                      </div>
+                    </div>
+                    <div class="col-2">
+                      <a
+                      
+                        class="function-link"
+                        title="Ajouter au panier"
+                        style="color: #002e5b; background: none"
+                      >
+                        <mat-icon 
+                        (click)="addProductToCart(p.id)"
+                          class="cart-icon"
+                          style="padding-top: 2px; font-size: 25px"
+                          >add_shopping_cart</mat-icon
+                        >
+                      </a>
+                    </div>
+                    <div class="col-2">
+                      <div class="delete">
+                        <a 
+                          class="btn btn-delete"
+                          style="color: #bc012c; font-size: 25px"
+                          title=""
+                        >
+                          <i (click)="deleteProduitFromFavoris(p.id)"
+                            class="fa fa-times-circle del"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                
+              </mat-menu>
+              <div style="display: flex; align-items: center">
+                <button
+                  mat-button
+                  class="menu-item"
+                  [matMenuTriggerFor]="panier"
+                >
+                  <div style="display: flex; align-items: center">
+                    <mat-icon >local_grocery_store </mat-icon>
+                    <div class="left-info">
+                      <div
+                        class="index"
+                        style="
+                          width: 20px;
+                          height: 20px;
+                          position: relative;
+                          border-radius: 50%;
+                          bottom: 10px;
+                          right: 10px;
+                          background-color: #bc012c;
+                          color: white;
+                          font-size: 12px;
+                        "
+                      >
+                        {{numProduitCart}}
+                      </div>
+                    </div>
+                    <div>Panier</div>
+                  </div>
+                </button>
+              </div>
+              <mat-menu #panier="matMenu">
+                <button mat-menu-item *ngFor="let p of produitsInCart">
+                  <div
+                    class="row"
+                    style="display: flex; align-items: center; height: 80px"
+                  >
+                    <div class="col-4">
+                      <img
+                        [src]="p.image"
+                        alt=""
+                        width="100%"
+                        height="100%"
+                        
+                      />
+                    </div>
+                    <div class="col-6">
+                      <h4 style="margin-bottom: 0">{{p.nom}}</h4>
+                      <h6 style="font-size: 12px; margin-bottom: 0">
+                        {{p.fournisseur.nom}}
+                      </h6>
+                      <h4>{{p.prix_vente}}</h4>
+                    </div>
+                    <div class="col-2">
+                      <div class="delete">
+                        <a (click)="deleteProduitFromPanier(p.id)"
+                          class="btn btn-delete"
+                          style="color: #bc012c; font-size: 25px"
+                          title=""
+                        >
+                          <i
+                            class="fa fa-times-circle del"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+
+                
+                <div class="container" style="margin-top: 10px;">
+                  <div class="row" style="display: flex;justify-content: center;">
+                    <button class="btn" style="height: 30px; width: 90px;background-color: #bc012c; color: white;font-size: 12px;" (click)="navToCart()"> Voir Panier</button>
+                  </div>
+                </div>
+              </mat-menu>
+              <div style="display: flex; align-items: center">
+                <button
+                  mat-button
+                  class="menu-item"
+                  [matMenuTriggerFor]="compte"
+                >
+                  <div style="display: flex; align-items: center;">
+                    <mat-icon >person </mat-icon>
+                    <div class="left-info"></div>
+                    <div *ngIf="!userLogged()">Compte</div>
+                    <div *ngIf="userLogged()" style="width: 150px;">{{loggedUser}}</div>
+                  </div>
+                </button>
+              </div>
+              <mat-menu #compte="matMenu">
+                <button mat-menu-item (click)="openProfilePage()">Mon compte</button>
+                
+
+                
+                <button mat-menu-item (click)="navToCart()">Commander</button>
+                <button *ngIf="!userLogged()" mat-menu-item (click)="openProfileForm()">Connexion</button>
+                <button *ngIf="userLogged()" mat-menu-item (click)="logout()">Deconnexion</button>
+              </mat-menu>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- <button
+      mat-button
+      class="menu-item"
+      [matMenuTriggerFor]="categories"
+      style="margin-left: 105px; margin-right: 30px"
+    >
+      <div style="display: flex; align-items: center">
+        <mat-icon>list</mat-icon> CATEGORIES<i class="material-icons"
+          >arrow_drop_down</i
+        >
+      </div>
+    </button>
+    <mat-menu #categories="matMenu">
+      <button mat-menu-item [matMenuTriggerFor]="categorie1">categorie1</button>
+      <mat-menu #categorie1="matMenu">
+        <button mat-menu-item>categorie1.1</button>
+        <button mat-menu-item>categorie1.2</button>
+        <button mat-menu-item>categorie1.3</button>
+        <button mat-menu-item>categorie1.4</button>
+      </mat-menu>
+      <button mat-menu-item [matMenuTriggerFor]="categorie2">categorie2</button>
+      <mat-menu #categorie2="matMenu">
+        <button mat-menu-item>categorie2.1</button>
+        <button mat-menu-item>categorie2.2</button>
+        <button mat-menu-item>categorie2.3</button>
+        <button mat-menu-item>categorie2.4</button>
+      </mat-menu>
+      <button mat-menu-item [matMenuTriggerFor]="categorie3">categorie3</button>
+      <mat-menu #categorie3="matMenu">
+        <button mat-menu-item>categorie3.1</button>
+        <button mat-menu-item>categorie3.2</button>
+        <button mat-menu-item>categorie3.3</button>
+        <button mat-menu-item>categorie4.4</button>
+      </mat-menu>
+    </mat-menu> -->
+    <nav class="nav" style="justify-content: start">
+      <button
+        mat-button
+        class="menu-item"
+        routerLink="home"
+        routerLinkActive="active"
+        style="margin-right: 30px;margin-left: 105px;"
+      >
+        <div style="display: flex; align-items: center">
+          <mat-icon>home</mat-icon> ACCUEIL
+        </div>
+      </button>
+      <button
+        mat-button
+        class="menu-item"
+        routerLink="shop"
+        routerLinkActive="active"
+        style="margin-right: 30px"
+      >
+        <div style="display: flex; align-items: center">
+          <mat-icon>store</mat-icon> BOUTIQUE
+        </div>
+      </button>
+      <button
+        mat-button
+        class="menu-item"
+        routerLink="aproposNous"
+        routerLinkActive="active"
+        style="margin-right: 30px"
+      >
+        <div style="display: flex; align-items: center">
+          <mat-icon>info</mat-icon> QUI SOMMES NOUS ?
+        </div>
+      </button>
+      <button
+        mat-button
+        class="menu-item"
+        routerLink="contact"
+        routerLinkActive="active"
+        style="margin-right: 30px"
+      >
+        <div style="display: flex; align-items: center">
+          <mat-icon>call</mat-icon> CONTACT
+        </div>
+      </button>
+      
+      
+    </nav>
+    
+</header>

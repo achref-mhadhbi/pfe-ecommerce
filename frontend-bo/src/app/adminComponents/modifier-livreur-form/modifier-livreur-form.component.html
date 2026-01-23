@@ -1,0 +1,28 @@
+<form #ajouterLivreurForm="ngForm" class="container" style="width: 400px; height: auto;" (ngSubmit)="editerLivreur()">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Modifier un livreur
+  </div>
+  <div class="form-group">
+    <label for="livreurName">Nom</label>
+    <input [(ngModel)]="livreur.nom" name="a" type="text" class="form-control" id="livreurName" placeholder="Entrez le nom du livreur" required>
+  </div>
+  <div class="form-group">
+    <label for="livreurLastName">Prénom</label>
+    <input  [(ngModel)]="livreur.prenom" name="b" type="text" class="form-control" id="livreurLastName" placeholder="Entrez le prénom du livreur" required>
+  </div>
+  <div class="form-group">
+    <label for="livreurLastName">Numéro du téléphone</label>
+    <input  [(ngModel)]="livreur.numTel" name="c" type="text" class="form-control" id="livreurLastName" placeholder="Entrez le prénom du livreur" required>
+  </div>
+  <div class="form-group">
+    <label for="livreurLastName">Adresse mail</label>
+    <input  [(ngModel)]="livreur.mail" name="d" type="email" class="form-control" id="livreurLastName" placeholder="Entrez le prénom du livreur" required>
+  </div>
+ 
+  
+
+  
+  
+
+  <button type="submit" class="btn " style="margin-bottom: 20px; background-color: #BC012C; color: white;"  >Enregistrer</button>
+</form>

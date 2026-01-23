@@ -1,0 +1,48 @@
+
+
+
+
+.pr-cart-item:hover{
+  background-color: rgba(128, 128, 128, 0.107);}
+
+
+  .btn-icon {
+    font-size: 20px;
+    text-decoration: none; /* Remove underline */
+    border: none;
+    background-color: rgba(255, 255, 255, 0);
+  }
+  
+  .btn-icon:hover {
+    color: red; /* Color on hover */
+  }
+  
+  
+
+  .quantity-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .quantity-button {
+    cursor: pointer;
+    padding: 5px 10px;
+    background-color: #bc012c ;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    margin: 0 5px;
+    width: 30px;
+  }
+
+  .quantity-input {
+    width: 60px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    outline: none;
+  }
+  

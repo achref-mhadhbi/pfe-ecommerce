@@ -1,0 +1,70 @@
+<form class="container" style="width: 600px; height: 600px;" #ajouterProduitForm="ngForm">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Ajouter un produit
+  </div>
+  <div class="form-group">
+    <label for="productName">Nom</label>
+    <input [(ngModel)]="nom" name="a" type="text" class="form-control" id="productName" placeholder="Entrez le nom du produit" required>
+  </div>
+  <div class="form-group">
+    <label for="productName">Réference</label>
+    <input [(ngModel)]="reference" name="aa" type="text" class="form-control" id="productReference" placeholder="Entrez le réference du produit" required>
+  </div>
+
+  <div class="form-group">
+    <label for="productDescription">Description</label>
+    <textarea  [(ngModel)]="description" name="b" class="form-control" id="productDescription" rows="3" placeholder="Entrez la description du produit" maxlength="60"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="productName">Fiche technique</label>
+    <input [(ngModel)]="fiche" name="bb" type="text" class="form-control" id="productFiche" placeholder="Entrez la fiche technique du produit" required>
+  </div>
+
+  <div class="form-group">
+    <label for="productImage">Image</label>
+    <input  [(ngModel)]="image" name="c" type="text" class="form-control" id="productImage">
+  </div>
+
+  <div class="form-group">
+    <label for="productCategory">Catégorie</label>
+    <select class="form-control" id="productCategory"  [(ngModel)]="categorie" name="d">
+      <option disabled selected value="">Sélectionnez une catégorie</option>
+      <option *ngFor="let categorie of categories" [value]="categorie.nom">{{categorie.nom}}</option>
+      <!-- <option value="category2">Catégorie 2</option> -->
+      <!-- Add more options as needed -->
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="productSupplier">Fournisseur</label>
+    <select class="form-control" id="productSupplier"  [(ngModel)]="fournisseur" name="e" >
+      <option disabled selected value=""  > Sélectionnez un fournisseur</option>
+      <option *ngFor="let fournisseur of fournisseurs" [value]="fournisseur.nom">{{fournisseur.nom}}</option>
+      <!-- <option value="Fournisseur2">Fournisseur 2</option> -->
+      <!-- Add more options as needed -->
+    </select>
+  </div>
+
+  
+
+  <div class="form-group">
+    <label for="productQuantity">Quantité</label>
+    <input  [(ngModel)]="quantite" name="f" type="number" class="form-control" id="productQuantity" placeholder="Entrez la quantité du produit" required>
+  </div>
+
+  <div class="form-group">
+    <label for="productPurchasePrice">Prix d'achat</label>
+    <input  [(ngModel)]="prix_achat" name="g" type="number" class="form-control" id="productPurchasePrice" placeholder="Entrez le prix d'achat du produit" required>
+  </div>
+
+  <div class="form-group">
+    <label for="productSellingPrice">Prix de vente HT</label>
+    <input  [(ngModel)]="prix_vente" name="h" type="number" class="form-control" id="productSellingPrice" placeholder="Entrez le prix de vente du produit" required>
+  </div>
+  <div class="form-group">
+    <label for="productSellingPrice">TVA</label>
+    <input  [(ngModel)]="tva" name="hh" type="number" class="form-control" id="productSellingPrice" placeholder="Entrez le prix de vente du produit" required>
+  </div>
+  
+
+  <button type="submit" class="btn " style="margin-bottom: 20px;background-color: #BC012C; color: white;" (click)="ajouterProduit()" >Ajouter</button>
+</form>

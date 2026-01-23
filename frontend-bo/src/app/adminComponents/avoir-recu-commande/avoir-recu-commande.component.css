@@ -1,0 +1,38 @@
+body {
+  font-family: Arial, sans-serif;
+}
+.recu {
+  max-width: 600px;
+  margin: auto; margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+.entete {
+  text-align: center;
+}
+.entete img {
+  max-width: 100px;
+  height: auto;
+}
+.infos-client {
+  margin-top: 20px;
+}
+.details-commande {
+  margin-top: 30px;
+}
+.details-commande table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.details-commande th, .details-commande td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+.total {
+  margin-top: 20px;
+}
+.pied-de-page {
+  margin-top: 30px;
+}

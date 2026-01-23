@@ -1,0 +1,267 @@
+<div class="container">
+  <div class="row" style="margin-top: 20px">
+    <div class="col">
+      <p>
+        <span style="color: gray"> Accuiel > </span>
+        <span style="color: #bc012c"> Panier</span>
+      </p>
+    </div>
+  </div>
+  <div class="main-content-area">
+    <div class="container">
+      <div class="table-responsive">
+         <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 400px">Produit</th>
+              <th>Prix Unitaire HT</th>
+              <th>TVA</th>
+              <th>Prix Unitaire TTC</th>
+              <th>Quantité</th>
+              <th>Prix Total</th>
+              <th>Supprimer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of produitsInCart; let i = index">
+              <td>
+                <div style="display: flex; align-items: center">
+                  <div class="align-middle">
+                    <img [src]="p.image" width="100px" width="100px" alt="" />
+                  </div>
+                  <div
+                    style="display: grid; font-size: 12px; margin-left: 10px"
+                  >
+                    <h3>
+                      <strong>{{ p.nom }}</strong>
+                    </h3>
+                     <span>
+                      <strong>Reference :</strong> {{p.ref}}</span
+                    >
+                    <span>
+                      <strong>Catégorie :</strong> {{ p.categorie.nom }}</span
+                    >
+                    
+                    <span>
+                      <strong>Fournisseur :</strong>
+                      {{ p.fournisseur.nom }}</span
+                    >
+                    <span
+                      ><strong>Description :</strong> {{ p.description }}</span
+                    >
+                    <div>
+                      <a
+                      [href]="p.fiche"
+                      target="blank"
+                      ><i
+                        class="fa fa-file-pdf-o"
+                        style="font-size: 24px; color: red; margin-right: 5px"
+                      ></i>
+                      Fiche technique</a
+                    >
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="align-middle" style="font-weight: bold">
+                {{ p.prix_vente_ht }} DT
+              </td>
+              <td class="align-middle" style="font-weight: bold">
+                {{p.tva}}
+              </td>
+              <td class="align-middle" style="font-weight: bold">
+                {{p.prix_vente_ht+p.prix_vente_ht*p.tva}}
+              </td>
+              <td class="align-middle">
+                <div class="quantity-container">
+                  <button class="quantity-button" (click)="decrement(i)">
+                    -
+                  </button>
+                  <input
+                    class="quantity-input"
+                    type="text"
+                    maxlength="4"
+                    [(ngModel)]="quantities[i]"
+                    (ngModelChange)="updateTotalPrice()"
+                  />
+                  <button class="quantity-button" (click)="increment(i)">
+                    +
+                  </button>
+                </div>
+              </td>
+              <td class="align-middle">
+                <strong>{{ p.prix_vente_ht * (1+p.tva) * quantities[i] }} DT</strong>
+              </td>
+              <td class="align-middle">
+                <mat-icon
+                  style="color: #bc012c; cursor: pointer; font-size: 30px"
+                  (click)="deleteProduitFromPanier(p.id)"
+                  >delete_sweep</mat-icon
+                >
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="align-middle"></td>
+              <td
+                class="align-middle"
+                style="display: grid; justify-content: start; font-weight: bold"
+              >
+                <div>Montant total à payer</div>
+                <div>{{ calculateTotalPrice() }} DT <span style="color: gray;font-size: 10px;">(inclu frais de livraison)</span></div>
+              </td>
+            </tr>
+          </tfoot>
+        </table> 
+        <!-- <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 400px">Produit</th>
+              <th>Prix Unitaire HT</th>
+              <th>TVA</th>
+              <th>Prix Unitaire TTC</th>
+              <th>Quantité</th>
+              <th>Prix Total</th>
+              <th>Supprimer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr >
+              <td>
+                <div style="display: flex; align-items: center">
+                  <div class="align-middle">
+                    <img src="https://www.wika.com/media/Images/Product_700x700/Pressure/213.53_en_co_rs_w90_h90_image.jpg" width="100px" width="100px" alt="" />
+                  </div>
+                  <div
+                    style="display: grid; font-size: 12px; margin-left: 10px"
+                  >
+                    <h3>
+                      <strong> nom </strong>
+                    </h3>
+                    <span>
+                      <strong>Reference :</strong> reference</span
+                    >
+                    <span>
+                      <strong>Catégorie :</strong> categorie</span
+                    >
+                    
+                    <span>
+                      <strong>Fournisseur :</strong>
+                      fournisseur.nom </span
+                    >
+                    <span
+                      ><strong>Description :</strong> description </span
+                    >
+                    <div>
+                      <a
+                      [href]="p"
+                      target="blank"
+                      ><i
+                        class="fa fa-file-pdf-o"
+                        style="font-size: 24px; color: red; margin-right: 5px"
+                      ></i>
+                      Fiche technique</a
+                    >
+                    </div>
+                  </div>
+                  
+                </div>
+                
+              </td>
+              <td class="align-middle" style="font-weight: bold">
+                prix_vente HT
+              </td>
+              <td class="align-middle" style="font-weight: bold">
+                TVA
+              </td>
+              <td class="align-middle" style="font-weight: bold">
+                prix_vente  TTC
+              </td>
+              <td class="align-middle">
+                <div class="quantity-container">
+                  <button class="quantity-button" >
+                    -
+                  </button>
+                  <input
+                    class="quantity-input"
+                    type="text"
+                    maxlength="4"
+                    
+                  />
+                  <button class="quantity-button" >
+                    +
+                  </button>
+                </div>
+              </td>
+              <td class="align-middle">
+                <strong> prix_vente * quantities[i]  DT</strong>
+              </td>
+              <td class="align-middle">
+                <mat-icon
+                  style="color: #bc012c; cursor: pointer; font-size: 30px"
+                  >delete_sweep</mat-icon
+                >
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="align-middle"></td>
+              <td
+                class="align-middle"
+                style="display: grid; justify-content: start; font-weight: bold"
+              >
+                <div>Montant total à payer</div>
+                <div>{{ calculateTotalPrice() }} DT <span style="color: gray;font-size: 10px;">(inclu frais de livraison)</span></div>
+              </td>
+            </tr>
+          </tfoot>
+        </table>  -->
+        
+      </div>
+      <div class="payment-options" style="margin-top: 20px; display: flex;width: 600px;justify-content: space-between;">
+        <h4>Choisissez le mode de paiement:</h4>
+        <div>
+          <input type="radio" id="paymentDelivery" name="paymentMethod" value="delivery" (change)="selectPaymentMethod('delivery')" checked>
+          <label for="paymentDelivery">Paiement à la livraison</label>
+        </div>
+        <div>
+          <input type="radio" id="paymentOnline" name="paymentMethod" value="online" (change)="selectPaymentMethod('online')">
+          <label for="paymentOnline">Paiement en ligne</label>
+        </div>
+      </div>
+      
+      <div *ngIf="isOnlinePayment" class="online-payment-form" style="margin-top: 20px;">
+        <h4>Formulaire de paiement en ligne</h4>
+        <!-- Formulaire de paiement en ligne ici -->
+        <form>
+          <div class="form-group">
+            <label for="cardNumber">Numéro de carte</label>
+            <input type="text" class="form-control" id="cardNumber" placeholder="Numéro de carte">
+          </div>
+          <div class="form-group">
+            <label for="cardName">Nom sur la carte</label>
+            <input type="text" class="form-control" id="cardName" placeholder="Nom sur la carte">
+          </div>
+          <div class="form-group">
+            <label for="expiryDate">Date d'expiration</label>
+            <input type="text" class="form-control" id="expiryDate" placeholder="MM/AA">
+          </div>
+          <div class="form-group">
+            <label for="cvc">CVC</label>
+            <input type="text" class="form-control" id="cvc" placeholder="CVC">
+          </div>
+        </form>
+      </div>
+      
+      
+      
+      <div style="display: flex; justify-content: center;margin-top: 20px;">
+        <button class="btn " (click)=" confirmOrder()" style="background-color: #bc012c;color: white;font-size: 12px;">
+          valider commande
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+/* profile.component.css */
+
+.profile-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  background-color: #BC012C;
+  color: white;
+  font-size: 12px;
+}
+
+/* Add your additional styling as needed */

@@ -1,0 +1,18 @@
+<form class="container" style="width: 400px; height: 400px;" #ajouterCategorieForm="ngForm" (ngSubmit)="editerCategorie()">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Modifier une catégorie
+  </div>
+  <div class="form-group">
+    <label for="categorieName">Nom</label>
+    <input [(ngModel)]="categorie.nom" name="a" type="text" class="form-control" id="categorieName" placeholder="Entrez le nom de la categorie" required>
+  </div>
+  <div class="form-group">
+    <label for="categorieDescription">Description</label>
+    <input [(ngModel)]="categorie.description" name="b" type="text" class="form-control" id="categorieDescription" placeholder="Entrez la description de la categorie"   required>
+  </div>
+
+  
+  
+
+  <button type="submit" class="btn " style="margin-bottom: 20px; background-color: #BC012C; color: white;" (click)="editerCategorie">Enregistrer</button>
+</form>

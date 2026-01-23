@@ -1,0 +1,19 @@
+<div class="container" style="width: 400px; height: 350px;">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Détail du fournisseur
+  </div>
+  <div class="product-details">
+    <!-- Display product information here -->
+    <p><strong>ID:</strong> <span>{{fournisseur.id}}</span></p>
+    <p><strong>Nom:</strong> <span >{{fournisseur.nom}}</span></p>
+    <p><strong>Description:</strong> <span >{{fournisseur.description}}</span></p>
+    <p><strong>Logo:</strong> <img [src]="fournisseur.logo" width="50px" alt=""></p>
+    
+<div style="display: flex;align-items: center;justify-content: center;">
+  <button class="btn " style="background-color:#BC012C;color: white; font-size: 15px;margin-top: 10px;" (click)="fermerModal()">Fermer</button>
+
+</div>
+    
+  </div>
+  
+</div>

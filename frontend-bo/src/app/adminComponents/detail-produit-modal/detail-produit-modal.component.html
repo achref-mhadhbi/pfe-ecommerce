@@ -1,0 +1,23 @@
+<div class="container" style="width: 500px; height: 500px;">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Détail du produit
+  </div>
+  <div class="product-details">
+    <!-- Display product information here -->
+    <p><strong>ID:</strong> <span>{{produit.id}}</span></p>
+    <p><strong>Nom:</strong> <span>{{ produit.nom }}</span></p>
+    <p><strong>Description:</strong> <span >{{produit.description}}</span></p>
+    <p><strong>Image:</strong> <img [src]="produit.image" width="50px" alt=""></p>
+    <p><strong>Catégorie:</strong> <span>{{produit.categorie.nom}}</span></p>
+    <p><strong>Fournisseur:</strong> <span >{{produit.fournisseur.nom}}</span></p>
+    <p><strong>Quantité:</strong> <span>{{produit.quantite}}</span></p>
+    <p><strong>Prix d'achat:</strong> <span>{{produit.prix_achat}}</span></p>
+    <p><strong>Prix de vente:</strong> <span >{{produit.prix_vente}}</span></p>
+<div style="display: flex;align-items: center;justify-content: center;">
+  <button class="btn " style="background-color:#BC012C;color: white; font-size: 15px;margin-top: 10px;" (click)="fermerModal()">Fermer</button>
+
+</div>
+    
+  </div>
+  
+</div>

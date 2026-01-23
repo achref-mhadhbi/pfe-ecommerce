@@ -1,0 +1,184 @@
+<div class="container" style="width: 1000px; height: 650px">
+  <div
+    style="
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      font-size: 20px;
+      color: white;
+      background-color: #bc012c;
+      margin-bottom: 20px;
+    "
+  >
+    Détails
+  </div>
+  <div class="client-details" style="margin-top: 20px;margin-bottom: 30px;">
+    <h2>Détail du Client</h2>
+  
+    <table>
+      <thead>
+        <tr>
+          <th>ID:</th>
+          <th>Nom:</th>
+          <th>Prénom:</th>
+          <th>Entreprise:</th>
+          <th>Adresse:</th>
+          <th>Numéro téléphone:</th>
+          <th>Adresse Email:</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{client.id}}</td>
+          <td>{{client.nom}} </td>
+          <td>{{client.prenom}} </td>
+          <td>{{client.entreprise}} </td>
+          <td>{{client.addresse}} </td>
+          <td>{{client.tel}} </td>
+          <td>{{client.mail}} </td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+
+  
+  
+  
+  
+
+  <div class="command-history" style="margin-bottom: 20px;">
+    <h2>Historique des Commandes</h2>
+  
+    <table>
+      <thead>
+        <tr>
+          <th>ID Commande</th>
+          <th>Numéro Commande</th>
+          <th>Date</th>
+          <th>Produits</th>
+          <th>Montant Total de Commande</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Première Commande -->
+        <tr>
+          <td>1</td>
+          <td>#5</td>
+          <td>2023-12-24</td>
+          <td>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Produit</th>
+          <th scope="col">Réference</th>
+          <th scope="col">Prix HT</th>
+          <th scope="col">TVA</th>
+          <th scope="col">Prix TTC</th>
+          <th scope="col">Quantité</th>
+          <th scope="col">Prix Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Manomètre</td>
+                  <td>1111111111</td>
+                  <td>120 TND</td>
+                  <td>7%</td>
+                  <td>137 TND</td>
+                  <td>2</td>
+                  <td>272</td>
+                </tr>
+                <tr>
+                  <td>Manomètre</td>
+          <td>1111111111</td>
+          <td>120 TND</td>
+          <td>7%</td>
+          <td>137 TND</td>
+          <td>2</td>
+          <td>272</td>
+                </tr>
+              </tbody>
+            </table>
+            
+          </td>
+          <td><strong>544 DT</strong></td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>#5</td>
+          <td>2023-12-24</td>
+          <td>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Produit</th>
+          <th scope="col">Réference</th>
+          <th scope="col">Prix HT</th>
+          <th scope="col">TVA</th>
+          <th scope="col">Prix TTC</th>
+          <th scope="col">Quantité</th>
+          <th scope="col">Prix Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Manomètre</td>
+                  <td>1111111111</td>
+                  <td>120 TND</td>
+                  <td>7%</td>
+                  <td>137 TND</td>
+                  <td>2</td>
+                  <td>272</td>
+                </tr>
+                <tr>
+                  <td>Manomètre</td>
+          <td>1111111111</td>
+          <td>120 TND</td>
+          <td>7%</td>
+          <td>137 TND</td>
+          <td>2</td>
+          <td>272</td>
+                </tr>
+              </tbody>
+            </table>
+            
+          </td>
+          <td><strong>544 DT</strong></td>
+        </tr>
+  
+        <!-- Deuxième Commande -->
+        
+  
+        <!-- Add more order rows as needed -->
+  
+        <!-- Total Amount Line -->
+        <tr>
+          <td colspan="4"></td>
+          <td><strong> Montant Total de Toutes les Commandes: <br></strong> <strong>560 DT</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  
+  
+  
+
+  <div style="display: flex; align-items: center; justify-content: center">
+    <button
+      class="btn"
+      style="
+        background-color: #bc012c;
+        color: white;
+        font-size: 15px;
+        margin-top: 10px;
+      "
+      (click)="fermerModal()"
+    >
+      Fermer
+    </button>
+  </div>
+</div>

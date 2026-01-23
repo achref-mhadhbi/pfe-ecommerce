@@ -1,0 +1,11 @@
+.vertical-links a {
+  display: block; /* Make each link a block element */
+  margin-bottom: 10px; /* Add some bottom margin for spacing */
+  text-decoration: none;
+  color: black;
+}
+
+.vertical-links a:hover {
+  background-color: #e0e0e0; /* Change the background color on hover */
+}
+

@@ -1,0 +1,56 @@
+.function-link:hover .mat-icon {
+  transition: transform 0.3s ease-in;
+  transform: rotate(360deg);
+}
+
+.function-link {
+  position: relative;
+  cursor: pointer;
+
+}
+
+
+
+.function-link:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+.newProductBTN {
+  position: absolute;
+  bottom: 10%;
+  left: 8.5%;
+  z-index: 1;
+  background-color: #bc012c;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+}
+.newProductBTN:hover{
+  opacity: 0.8;
+}
+
+.bannerPic:hover{
+  opacity: 0.8;
+}
+
+.product-info a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.product-info a:hover,
+.product-info a:focus,
+.product-info a:active {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.product-info span {
+  color: inherit !important;
+}
+
+.product-info span:hover,
+.product-info span:focus,
+.product-info span:active {
+  color: inherit !important;
+}

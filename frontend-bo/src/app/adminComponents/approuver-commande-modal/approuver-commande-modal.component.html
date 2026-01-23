@@ -1,0 +1,50 @@
+<div class="container" style="width: 800px; height: 560px;">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Approuver la commande
+  </div>
+  <div class="modal-body">
+    <p><span style="font-weight: bold;">ID de la Commande:</span> 67</p>
+    <p><span style="font-weight: bold;">ID Client:</span> 3</p>
+    <p><span style="font-weight: bold;">Nom & Prénom Client:</span> amine amine</p>
+    <p><span style="font-weight: bold;">Entreprise Client:</span> fst</p>
+    <p><span style="font-weight: bold;">Adresse Client:</span>amine amine</p>
+    <p><span style="font-weight: bold;">Numéro Client:</span>222222</p>
+    
+    <p style="font-weight: bold;">Liste des Produits:</p>
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Produit</th>
+          <th scope="col">Réference</th>
+          <th scope="col">Prix HT</th>
+          <th scope="col">TVA</th>
+          <th scope="col">Prix TTC</th>
+          <th scope="col">Quantité</th>
+          <th scope="col">Prix Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Ligne pour chaque produit -->
+        <tr>
+          <td>Manomètre tout inox </td>
+          <td>04596752</td>
+          <td>200 TND</td>
+          <td>7%</td>
+          <td>214 TND</td>
+          <td>5</td>
+          <td>1070 TND</td>
+
+        </tr>
+        
+        <!-- Ajoutez plus de lignes au besoin -->
+      </tbody>
+    </table>
+    
+    
+    <p><span style="font-weight: bold;margin-right: 455px;">Montant total de la Commande:</span> <span style="font-weight: bold;">1080 TND</span></p>
+    
+    <!-- Bouton de traitement ou autre contenu lié au traitement -->
+    <button class="btn " style="background-color:#BC012C;color: white; font-size: 15px;margin-top: 10px;margin-bottom: 15px;" (click)="approuverCommande()">Confirmer</button>
+  </div>
+  
+</div>

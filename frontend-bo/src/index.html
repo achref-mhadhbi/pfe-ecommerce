@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Back Office</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+  <link href="assets/css/ruang-admin.min.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+
+  
+</head>
+<body class="mat-typography">
+  <app-root></app-root>
+
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="assets/js/ruang-admin.min.js"></script>
+  <script src="assets/vendor/chart.js/Chart.min.js"></script>
+  <script src="assets/js/demo/chart-area-demo.js"></script>  
+
+
+  
+  <script>
+    
+  
+  $(document).ready(function () {
+    // Sidebar Toggle
+    $("#sidebarToggle, #sidebarToggleTop").on("click", function () {
+      $("body").toggleClass("sidebar-toggled");
+      $(".sidebar").toggleClass("toggled");
+
+      if ($(".sidebar").hasClass("toggled")) {
+        $(".sidebar .collapse").collapse("hide");
+      }
+    });
+
+    // Close menu accordions on window resize
+    $(window).resize(function () {
+      if ($(window).width() < 768) {
+        $(".sidebar .collapse").collapse("hide");
+      }
+    });
+
+    // Toggle scroll-to-top button visibility
+    $(document).on("scroll", function () {
+      var scrollDistance = $(this).scrollTop();
+      scrollDistance > 100 ? $(".scroll-to-top").fadeIn() : $(".scroll-to-top").fadeOut();
+    });
+
+    // Smooth scrolling using jQuery easing
+    $(document).on("click", "a.scroll-to-top", function (e) {
+      var $anchor = $(this);
+      $("html, body").stop().animate({
+        scrollTop: $($anchor.attr("href")).offset().top
+      }, 1000, "easeInOutExpo");
+      e.preventDefault();
+    });
+
+    // Show modals on button clicks
+    $("#myBtn, #modalLong, #modalScroll, #modalCenter").click(function () {
+      $(".modal").modal("show");
+    });
+
+    // Initialize popovers
+    $('[data-toggle="popover"]').popover({
+      trigger: "focus"
+    });
+
+    // Set version information
+    $("#version-ruangadmin").text("Version 1.1");
+  });
+</script> 
+</body>
+</html>

@@ -1,0 +1,214 @@
+<nav class="navbar navbar-expand navbar-light bg-navbar topbar mb-4 static-top" style="background-color: #BC012C;">
+  <button id="sidebarToggleTop" class="btn btn-link rounded-circle mr-3">
+    <i class="fa fa-bars" style="color: #002E5B ;"></i>
+  </button>
+  <ul class="navbar-nav ml-auto">
+    <li class="nav-item dropdown no-arrow" [matMenuTriggerFor]="searchMenu">
+      <a class="nav-link" >
+        <i class="fas fa-search fa-fw"></i>
+      </a>
+      <mat-menu
+        #searchMenu="matMenu"
+        xPosition="before"
+        class="search-dropdown"
+        style="padding: 5px; max-width: 850px"
+      >
+        <form
+          class="navbar-search"
+          style="width: 100%"
+          (click)="$event.stopPropagation()"
+        >
+          <div
+            class="input-group"
+            style="display: flex; padding-left: 10px; padding-right: 10px"
+          >
+            <input
+              matInput
+              placeholder="Rechercher"
+              class="form-control bg-light border-1 small"
+              style="height: 50px; flex: 1"
+            />
+            <button
+              mat-raised-button
+              color="primary"
+              type="button"
+              style="height: 50px; margin-left: 5px"
+            >
+              <i class="fas fa-search fa-sm"></i>
+            </button>
+          </div>
+        </form>
+      </mat-menu>
+    </li>
+
+    
+
+    <li class="nav-item dropdown no-arrow mx-1" [matMenuTriggerFor]="msg">
+      <a
+        class="nav-link dropdown-toggle"
+        
+        id="messagesDropdown"
+        role="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <i class="fas fa-envelope fa-fw"></i>
+        <span class="badge badge-warning badge-counter">2</span>
+      </a>
+      <mat-menu #msg="matMenu" style="max-width: 800px">
+        <div aria-labelledby="messagesDropdown" style="width: 100%">
+          <div
+            mat-menu-item
+            style="
+              background-color: #bc012c;
+              height: 40px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            "
+          >
+            <div>
+              <h6 class="dropdown-header" mat-menu-item>Messages</h6>
+            </div>
+          </div>
+          <div  mat-menu-item style="font-size: 12px; display: flex;" *ngFor="let m of messages">
+            <div style="display: flex; align-items: center;width: 100%;"  >
+              
+
+              <div style="display: flex; align-items: center;justify-content: space-between;">
+                <div>
+                  <div>
+                    <h4 style="margin-top: 5px;margin-bottom: 0;">{{m.nomPrenom}}</h4>
+                  </div>
+                  <div class="" style="font-size: 12px;width: 100%;word-wrap: break-word; text-wrap: wrap;">
+                    {{m.messageContent}}
+                  </div>
+                  <div class="small text-gray-500"><i class="fa fa-phone" aria-hidden="true"></i>
+                    : {{m.tel}}</div>
+                  <div class="small text-gray-500"><i class="fa fa-envelope" aria-hidden="true"></i>
+                    : <a href="mailto:{{m.mail}}">{{m.mail}}</a></div>
+  
+                </div>
+                <div >
+                  <a (click)="deleteMessageById(m.id)"
+                    class="btn btn-delete"
+                    style="color: #bc012c; font-size: 25px ;margin-left: 25px;"
+                    title=""
+                  >
+                    <i 
+                      class="fa fa-times-circle del"
+                      aria-hidden="true"
+                    ></i>
+                  </a>
+                </div>
+              </div>
+              
+            </div>
+            
+          </div>
+
+          <div mat-menu-item>
+            <a class="dropdown-item text-center small text-gray-500" 
+              >Read More Messages</a
+            >
+          </div>
+        </div>
+      </mat-menu>
+    </li>
+
+    <li
+      class="nav-item dropdown no-arrow mx-1"
+      [matMenuTriggerFor]="alertsMenu"
+    >
+      <a class="nav-link" >
+        <i class="fas fa-bell fa-fw"></i>
+        <span class="badge badge-danger badge-counter">3+</span>
+      </a>
+      <mat-menu #alertsMenu="matMenu" style="width: 800px">
+        <div style="display: flex; justify-content: center;background-color: #bc012c; height: 60px;">
+          <div>
+            <h6
+          class="dropdown-header"
+          mat-menu-item
+          
+        >
+          Notifications
+        </h6>
+          </div>
+        </div>
+
+        <a
+          class="dropdown-item d-flex align-items-center"
+          
+          mat-menu-item
+        >
+          <div class="mr-3">
+            <div class="icon-circle bg-success">
+              <i class="fas fa-donate text-white"></i>
+            </div>
+          </div>
+          <div>
+            <div class="small text-gray-500">December 7, 2019</div>
+            $290.29 has been deposited into your account!
+          </div>
+        </a>
+
+        <a
+          class="dropdown-item text-center small text-gray-500"
+          
+          mat-menu-item
+          >Show All Alerts</a
+        >
+      </mat-menu>
+    </li>
+    
+    <div class="topbar-divider d-none d-sm-block"></div>
+    <li class="nav-item dropdown no-arrow" [matMenuTriggerFor]="compte">
+      <a
+        class="nav-link dropdown-toggle"
+        
+        id="userDropdown"
+        role="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <img
+          class="img-profile rounded-circle"
+          src="assets/img/boy.png"
+          style="max-width: 60px"
+        />
+        <span class="ml-2 d-none d-lg-inline text-white small"
+          >Med Salah Ben Youssef</span
+        >
+      </a>
+      <mat-menu #compte>
+        <div
+        aria-labelledby="userDropdown"
+      >
+        <a class="dropdown-item"  mat-menu-item>
+          <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+          Profile
+        </a>
+        <a class="dropdown-item"  mat-menu-item>
+          <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+          Settings
+        </a>
+        <a class="dropdown-item"  mat-menu-item>
+          <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+          Activity Log
+        </a>
+        <div class="dropdown-divider"></div>
+        <a
+          class="dropdown-item"
+          href="javascript:void(0);"
+          data-toggle="modal"
+          data-target="#logoutModal" mat-menu-item
+        >
+          <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+          Logout
+        </a>
+      </div>
+      </mat-menu>
+    </li>
+  </ul>
+</nav>

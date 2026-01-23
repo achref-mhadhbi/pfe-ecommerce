@@ -1,0 +1,243 @@
+<ul class="navbar-nav sidebar sidebar-light accordion" id="accordionSidebar" >
+  <a
+    class="sidebar-brand d-flex align-items-center justify-content-center"
+    routerLink="/home"
+    style="background-color: #fafdfb"
+  >
+    <div class="sidebar-brand-icon">
+      <img src="assets/img/logo/logo.png" />
+    </div>
+    <div class="sidebar-brand-text mx-3" style="color: #bc012c">By BYMS</div>
+  </a>
+  <hr class="sidebar-divider my-0" />
+  <li class="nav-item active">
+    <a class="nav-link" routerLink="/home">
+      <i class="fas fa-fw fa-tachometer-alt"></i>
+      <span>Dashboard</span></a
+    >
+  </li>
+  <hr class="sidebar-divider" />
+  <div class="sidebar-heading">Gestion des produits :</div>
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      style="cursor: pointer"
+      data-toggle="collapse"
+      data-target="#products"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+      <i class="fas fa-box"></i> <span>Produits</span>
+    </a>
+    <div
+      id="products"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Gérer les produits</h6>
+        <a
+          class="collapse-item"
+          style="cursor: pointer"
+          (click)="openAddProductForm()"
+          >Ajouter un produit</a
+        >
+        <a class="collapse-item" routerLink="tableProduits"
+          >Liste des produits</a
+        >
+      </div>
+    </div>
+  </li>
+  <li class="nav-item">
+    <a
+      style="cursor: pointer"
+      class="nav-link collapsed"
+      data-toggle="collapse"
+      data-target="#categories"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+      <i class="fa fa-list-alt" aria-hidden="true"></i>
+      <span>Catégories</span>
+    </a>
+    <div
+      id="categories"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Gérer les catégories</h6>
+        <a
+          class="collapse-item"
+          style="cursor: pointer"
+          (click)="openAddCategorieForm()"
+          >Ajouter une catégorie</a
+        >
+        <a class="collapse-item" routerLink="tableCategories"
+          >Liste des catégories</a
+        >
+      </div>
+    </div>
+  </li>
+  <hr class="sidebar-divider" />
+
+  <div class="sidebar-heading">Gestion des commandes :</div>
+
+  
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      href="#"
+      data-toggle="collapse"
+      data-target="#commandes"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+      <i class="fas fa-shopping-cart"></i> <span>Commandes</span>
+    </a>
+    <div
+      id="commandes"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Gérer les commandes</h6>
+        <a class="collapse-item" routerLink="tableCommandeEnAttente"
+          >Commandes en attente</a
+        >
+        <a class="collapse-item" routerLink="tableCommandeExpediees"
+          >Commandes expédiées</a
+        >
+      </div>
+    </div>
+  </li>
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      href="#"
+      data-toggle="collapse"
+      data-target="#ventes"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+      <i class="fas fa-chart-line"></i> <span>Ventes</span>
+    </a>
+    <div
+      id="ventes"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Ventes</h6>
+        <a class="collapse-item" routerLink="tableTousVentes">Toutes les ventes</a>
+        <a class="collapse-item" routerLink="tableVentesNonLivrees">Ventes non livrées</a>
+        <a class="collapse-item" routerLink="tableVentesLivrees">Ventes livrées</a>
+
+      </div>
+    </div>
+  </li>
+  <hr class="sidebar-divider" />
+
+  <div class="sidebar-heading">Gestion des partenaires :</div>
+
+  
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      style="cursor: pointer"
+      data-toggle="collapse"
+      data-target="#fournisseurs"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+    <i class="fas fa-truck-loading"></i> <span>Fournisseurs</span>
+    </a>
+    <div
+      id="fournisseurs"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Gérer les fournisseurs</h6>
+        <a
+          class="collapse-item"
+          style="cursor: pointer"
+          (click)="openAddFournisseurForm()"
+          >Ajouter un fournisseur</a
+        >
+        <a class="collapse-item" routerLink="tableFournisseurs"
+          >Liste des fournisseurs</a
+        >
+      </div>
+    </div>
+  </li>
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      href="#"
+      data-toggle="collapse"
+      data-target="#clients"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+      <i class="fas fa-users"></i> <span>Clients</span>
+    </a>
+    <div
+      id="clients"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Gérer les clients</h6>
+        <a class="collapse-item" routerLink="tableClients">Liste des clients</a>
+      </div>
+    </div>
+  </li>
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      style="cursor: pointer"
+      data-toggle="collapse"
+      data-target="#livreurs"
+      aria-expanded="true"
+      aria-controls="collapseForm"
+    >
+    <i class="fas fa-shipping-fast"></i>  <span>Livreurs</span>
+    </a>
+    <div
+      id="livreurs"
+      class="collapse"
+      aria-labelledby="headingForm"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Gérer les livreurs</h6>
+        <a
+          class="collapse-item"
+          style="cursor: pointer"
+         (click)="openAddLivreurForm()"
+          >Ajouter un livreur</a
+        >
+        <a class="collapse-item"  routerLink="tableLivreurs"
+          >Liste des livreurs</a
+        >
+      </div>
+    </div>
+  </li>
+  <hr class="sidebar-divider" />
+
+  <div class="sidebar-heading">Gestion de stock :</div>
+
+  <li class="nav-item">
+    <a class="nav-link" routerLink="tableStock">
+      <i class="fas fa-warehouse"></i> <span>Inventaire</span>
+    </a>
+  </li>
+  <hr class="sidebar-divider" />
+</ul>

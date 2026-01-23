@@ -1,0 +1,155 @@
+<div class="container">
+  <div class="row" style="margin-top: 20px">
+    <div class="col">
+      <p>
+        <span style="color: gray"> Accuiel > </span>
+        <span style="color: #bc012c"> Boutique</span>
+      </p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12"
+      style="background-color: #f5f5f5; position: sticky; top: 0; height: 100%; ">
+      <div class="widget mercado-widget categories-widget">
+        <div class="widget mercado-widget categories-widget">
+          <div class="widget-content">
+            <h2 class="widget-title" style="margin-top: 20px; cursor: pointer;" (click)="getAllProduits()">Tous les
+              Categories</h2>
+
+            <ul class="list-category">
+              <li class="category-item has-child-cate" *ngFor="let categorie of categories">
+                <a href="#" class="cate-link" style="padding-left: 20px;font-weight: bold;"
+                  (click)="productByCategory(categorie)">{{categorie.nom}}</a>
+              </li>
+
+            </ul>
+          </div>
+
+
+        </div>
+      </div>
+
+      <div class="widget mercado-widget categories-widget">
+        <div class="widget mercado-widget categories-widget">
+          <div class="widget-content">
+            <h2 class="widget-title" style="margin-top: 20px; cursor: pointer;" (click)="getAllProduits()">Tous les
+              Fournisseurs</h2>
+
+            <ul class="list-category">
+              <li class="category-item has-child-cate" *ngFor="let fournisseur of fournisseurs">
+                <a href="#" class="cate-link" style="padding-left: 20px;font-weight: bold;"
+                  (click)="productByFournisseur(fournisseur)">{{fournisseur.nom}}</a>
+              </li>
+
+            </ul>
+          </div>
+
+
+        </div>
+      </div>
+      
+    </div>
+
+
+    <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12 main-content-area">
+      <div class="banner-shop">
+        <a href="#" class="banner-link" style="background-color: #bc012c;">
+          <figure><img src="assets/images/shop-banner.png" alt="" width="100%" /></figure>
+        </a>
+      </div>
+
+      <div class="wrap-shop-control">
+        <h1 class="shop-title">Tous les produits</h1>
+
+        <div class="wrap-right">
+
+
+          <div class="sort-item product-per-page">
+            <select name="post-per-page" class="use-chosen">
+              <option value="12" selected="selected">12 par page</option>
+              <option value="16">16 par page</option>
+              <option value="18">18 par page</option>
+              <option value="21">21 par page</option>
+              <option value="24">24 par page</option>
+              <option value="30">30 par page</option>
+              <option value="32">32 par page</option>
+            </select>
+          </div>
+
+
+        </div>
+      </div>
+      <!--end wrap shop control-->
+
+      <div class="row">
+        <ul class="product-list grid-products equal-container">
+          <li class="col-lg-4 col-md-6 col-sm-6 col-xs-6" *ngFor="let p of produits">
+            <div class="product product-style-2 equal-elem">
+              <div class="product-thumnail">
+                <a (click)="openDetailProduct(p.id)" style="cursor: pointer;">
+                  <figure>
+                    <img [src]="p.image" width="800" height="800" alt="T-Shirt Raw Hem Organic Boro Constrast Denim" />
+                  </figure>
+                </a>
+                <div class="group-flash">
+                  <span class="flash-item new-label" style="padding: 5px">Nouveau</span>
+                </div>
+                <div class="wrap-btn" style="display: grid; grid-row: (1, fr); row-gap: 5px">
+                  <a class="function-link" title="Ajouter aux favoris" style="color: #002e5b; background: none">
+                    <mat-icon (click)="addProductToFavoris(p.id)" class="heart-icon"
+                      style="padding-top: 2px; font-size: 25px; cursor: pointer;">favorite_border</mat-icon>
+                  </a>
+                  <a class="function-link" title="Ajouter au panier" style="color: #002e5b; background: none">
+                    <mat-icon (click)="addProductToCart(p.id)" class="cart-icon"
+                      style="padding-top: 2px; font-size: 25px;cursor: pointer;">add_shopping_cart</mat-icon>
+                  </a>
+                  <a class="function-link" title="Voir plus de détails" style="color: #002e5b; background: none">
+                    <mat-icon (click)="openDetailProduct(p.id)" class="details-icon"
+                      style="padding-top: 2px; font-size: 25px;cursor: pointer;">remove_red_eye</mat-icon>
+                  </a>
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 style="font-size: 16p; font-weight: bold;cursor: pointer;" (click)="openDetailProduct(p.id)">
+                  {{p.nom}}</h3>
+                <a class="product-name">
+                  <span><strong>Réference: </strong>{{p.ref}}</span>
+                  <div style="display: flex;">
+                    <img [src]="p.fournisseur.logo" alt="Wika Logo" style="width: 50px; height: auto;" />
+                  </div>
+
+
+                  <span>{{p.description}}</span>
+                </a>
+                <div class="wrap-price" style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  ">
+                  <div><span class="product-price">{{p.prix_vente_ht+p.prix_vente_ht*p.tva}} TND</span></div>
+                  <div>
+                    <span class="product-price"
+                      [ngStyle]="{'background-color': (p.quantite > 0) ? 'green' : 'red', 'color': 'white', 'padding': '3px'}">
+                      {{ (p.quantite > 0) ? 'En Stock' : 'En repture' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+
+        </ul>
+      </div>
+
+      <div class="wrap-pagination-info">
+        <ul class="page-numbers">
+          <li><span class="page-number-item current">1</span></li>
+          <li><a class="page-number-item" href="#">2</a></li>
+          <li><a class="page-number-item" href="#">3</a></li>
+          <li><a class="page-number-item next-link" href="#">Suivant</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

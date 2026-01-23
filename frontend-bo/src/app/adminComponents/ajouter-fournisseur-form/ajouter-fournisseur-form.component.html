@@ -1,0 +1,28 @@
+<form #ajouterFournisseurForm="ngForm" class="container" style="width: 600px; height: 600px;">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Ajouter un fournisseur
+  </div>
+  <div class="form-group">
+    <label for="fournisseurName">Nom</label>
+    <input [(ngModel)]="nom" name="a" type="text" class="form-control" id="productName" placeholder="Entrez le nom du fournisseur" required>
+  </div>
+
+  <div class="form-group">
+    <label for="fournisseurDescription">Description</label>
+    <textarea input [(ngModel)]="description" name="b" class="form-control" id="fournisseurDescription" rows="3" placeholder="Entrez la description du fournisseur"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="fournisseurLogo">Logo</label>
+    <input [(ngModel)]="logo" name="c" type="text" class="form-control" id="fournisseruLogo" placeholder="Entrez le logo du fournisseur" required>
+  </div>
+
+  
+ 
+
+  
+
+  
+
+  <button type="submit" class="btn " style="margin-bottom: 20px;background-color: #BC012C; color: white;" (click)="onAdd()" >Ajouter</button>
+</form>

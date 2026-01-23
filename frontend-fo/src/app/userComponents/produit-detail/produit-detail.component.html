@@ -1,0 +1,241 @@
+<div class="container mb-5" >
+  <div style="height: 60px; display: flex; align-items: center;margin-top: 10px; background-color: #bc012c;justify-content: center; color: white; font-weight: bold;font-size: 15px;" >
+    Détail du produit: {{produit.nom}} 
+  </div>
+  <div style="display: flex; border: 1px solid #ddd; background-color: #f9f9f9;">
+    <div style="flex: 1; margin: 10px; border: 1px solid #ddd; border-radius: 5px; overflow: hidden;">
+      <img [src]="produit.image" alt="Small Image" style="width: 100%; border-radius: 5px;">
+    </div>
+
+    <div style="flex: 2; padding: 20px;">
+      <div>
+        <h1 style="font-size: 24px; color: #333;">{{produit.nom}}</h1>
+      </div>
+<div>
+        <p style="color: #777;"><strong>Réference</strong>: {{produit.ref}}</p>
+      </div>
+      
+      <div>
+        <p style="color: #777;"><strong>Fournisseur</strong>: {{produit.fournisseur.nom}}</p>
+      </div>
+      <div>
+        <p style="color: #777;"><strong>Catégorie</strong>: {{produit.categorie.nom}}</p>
+      </div>
+      <div>
+        <p style="color: #555; max-width: 400px;"> <strong>Description</strong>: {{produit.description}}.</p>
+      </div>
+<div>
+        <a
+        [href]="produit.fiche"
+        target="blank"
+        ><i
+          class="fa fa-file-pdf-o"
+          style="font-size: 24px; color: red; margin-right: 5px"
+        ></i>
+        Fiche technique</a
+      >
+      </div>
+      <div>
+        <h2 style="color: #0a4585; font-size: 28px; margin-top: 15px;">Prix HT: {{produit.prix_vente_ht+produit.prix_vente_ht*produit.tva}} </h2>
+         
+
+        <hr style="border-top: 2px solid #ddd; margin: 15px 0;">
+      </div>
+
+      <div style="display: flex; align-items: center;">
+        <div>
+          <label for="quantity" style="color: #555;">Quantité:</label>
+          <input
+            type="number"
+            id="quantity"
+            value="1"
+            min="1"
+            style="
+              width: 70px;
+              height: 40px;
+              margin-left: 10px;
+              border: solid 1px #ddd;
+              border-radius: 4px;
+              padding: 0 10px;
+            "
+          />
+          
+          <button
+  class="btn btn-primary"
+  style="
+    height: 40px;
+    margin-left: 10px;
+    border: solid 1px #ddd;
+    border-radius: 4px;
+    font-size: 15px;
+    background-color: #bc012c;
+    color: #fff;
+  "
+  [disabled]="produit.quantite === 0"
+  (click)="addProductToCart(produit.id)"
+>
+  Ajouter au panier
+</button>
+
+
+<div style="margin-top: 20px;">
+  <span
+    class="product-price"
+    [ngStyle]="{'background-color': (produit.quantite > 0) ? 'green' : 'red', 'color': 'white', 'padding': '3px'}"
+  >
+    {{ (produit.quantite > 0) ? 'En Stock' : 'En rupture' }}
+  </span>
+</div>
+        </div>
+      </div>
+
+      <div style="cursor: pointer; margin-top: 15px;"(click)=addProductToFavoris(produit.id)>
+        <i class="fa fa-heart-o" aria-hidden="true" style="font-size: 20px; margin-right: 10px; color: #bc012c;"></i> Ajouter aux favoris
+      </div>
+
+      <br />
+      <hr style="border-top: 2px solid #ddd; margin: 15px 0;">
+      <br />
+      
+
+      <div style="display: flex; align-items: center; color: #555;">
+        <i class="fa fa-truck fa-flip-horizontal" aria-hidden="true" style="font-size: 20px; margin-right: 10px;"></i> Retrait en magasin (gratuit). Livraison partout en Tunisie
+      </div>
+<div>
+  <div style="display: flex;justify-content: center;margin-top: 15px;">
+    <button class="btn"(click)=fermerModal() style="
+height: 40px;
+margin-left: 10px;
+border: solid 1px #ddd;
+border-radius: 4px;
+font-size: 15px;
+background-color: #bc012c;
+color: #fff;
+">fermer</button>
+  </div>
+</div>
+    </div>
+   
+  </div>
+  <!-- <div style="height: 60px; display: flex; align-items: center;margin-top: 10px; background-color: #bc012c;justify-content: center; color: white; font-weight: bold;font-size: 15px;" >
+    Détail du produit
+  </div>
+  <div style="display: flex; border: 1px solid #ddd; background-color: #f9f9f9;">
+    <div style="flex: 1; margin: 10px; border: 1px solid #ddd; border-radius: 5px; overflow: hidden;">
+      <img src="http://localhost:4200/assets/images/products/product1.jpg" alt="Small Image" style="width: 100%; border-radius: 5px;">
+    </div>
+
+    <div style="flex: 2; padding: 20px;">
+      <div>
+        <h1 style="font-size: 24px; color: #333;">nom</h1>
+      </div>
+
+      <div>
+        <p style="color: #777;"><strong>Réference</strong>: produit.ref</p>
+      </div>
+      <div>
+        <p style="color: #777;"><strong>Fournisseur</strong>: produit.fournisseur.nom</p>
+      </div>
+      <div>
+        <p style="color: #777;"><strong>Catégorie</strong>: produit.categorie.nom</p>
+      </div>
+      <div>
+        <p style="color: #555; max-width: 400px;"> <strong>Description</strong>: produit.description.</p>
+      </div>
+      <div>
+        <a
+        href="https://www.wika.com/media/Data-sheets/Pressure/Pressure-gauges/ds_pm0101_fr_fr.pdf"
+        target="blank"
+        ><i
+          class="fa fa-file-pdf-o"
+          style="font-size: 24px; color: red; margin-right: 5px"
+        ></i>
+        Fiche technique</a
+      >
+      </div>
+
+      <div>
+        <h4 style="color: blue; font-size: 18px; margin-top: 15px;">Prix HT: <span style="color: black;">produit.prix_vente TND</span> </h4>
+        <h4 style="color: blue; font-size: 18px; margin-top: 15px;">TVA %: <span style="color: black;">7%</span> </h4>
+        <h4 style="color: blue; font-size: 18px; margin-top: 15px;">Prix TTC: <span style="color: black;">produit.prix_vente TND</span> </h4>
+
+        <hr style="border-top: 2px solid #ddd; margin: 15px 0;">
+      </div>
+      
+
+      <div style="display: flex; align-items: center;">
+        <div>
+          <label for="quantity" style="color: #555;">Quantité:</label>
+          <input
+            type="number"
+            id="quantity"
+            value="1"
+            min="1"
+            style="
+              width: 70px;
+              height: 40px;
+              margin-left: 10px;
+              border: solid 1px #ddd;
+              border-radius: 4px;
+              padding: 0 10px;
+            "
+          />
+          
+          <button
+  class="btn btn-primary"
+  style="
+    height: 40px;
+    margin-left: 10px;
+    border: solid 1px #ddd;
+    border-radius: 4px;
+    font-size: 15px;
+    background-color: #bc012c;
+    color: #fff;
+  "
+  [disabled]="produit.quantite === 0"
+  (click)="addProductToCart(produit.id)"
+>
+  Ajouter au panier
+</button>
+
+
+<div style="margin-top: 20px;">
+  <span
+    class="product-price"
+    [ngStyle]="{'background-color': (produit.quantite > 0) ? 'green' : 'red', 'color': 'white', 'padding': '3px'}"
+  >
+    {{ (produit.quantite > 0) ? 'En Stock' : 'En rupture' }}
+  </span>
+</div>
+        </div>
+      </div>
+
+      <div style="cursor: pointer; margin-top: 15px;"(click)=addProductToFavoris(produit.id)>
+        <i class="fa fa-heart-o" aria-hidden="true" style="font-size: 20px; margin-right: 10px; color: #bc012c;"></i> Ajouter aux favoris
+      </div>
+
+      <br />
+      <hr style="border-top: 2px solid #ddd; margin: 15px 0;">
+      <br />
+      
+
+      <div style="display: flex; align-items: center; color: #555;">
+        <i class="fa fa-truck fa-flip-horizontal" aria-hidden="true" style="font-size: 20px; margin-right: 10px;"></i> Retrait en magasin (gratuit). Livraison partout en Tunisie
+      </div>
+<div>
+  <div style="display: flex;justify-content: center;margin-top: 15px;">
+    <button class="btn"(click)=fermerModal() style="
+height: 40px;
+margin-left: 10px;
+border: solid 1px #ddd;
+border-radius: 4px;
+font-size: 15px;
+background-color: #bc012c;
+color: #fff;
+">fermer</button>
+  </div>
+</div>
+    </div>
+   
+  </div> -->
+</div>

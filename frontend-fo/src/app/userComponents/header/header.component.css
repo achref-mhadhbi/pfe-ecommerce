@@ -1,0 +1,73 @@
+.animated-div {
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+}
+
+.moving-text {
+  display: inline-block;
+  animation: moveText 15s linear infinite;
+  font-size: 15px;
+  font-weight: bold;
+  color: #BC012C;
+}
+
+@keyframes moveText {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+
+.nav  {
+  background-color: #BC012C; /* Set the background color to red */
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  font-weight: bold;
+  font-size: 12px;
+  height: 50px;
+}
+.nav button{
+  color: white;
+}
+.nav button:hover {
+  color: black;
+  font-size: 15px; /* Increase the font size on hover */
+  text-decoration: none;
+
+}
+
+.menu-item {
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+
+
+
+.function-link:hover .mat-icon {
+  transition: transform 0.5s ease-in;
+  transform: rotate(360deg);
+}
+.function-link {
+  position: relative;
+  cursor: pointer; color: #BC012C;
+}
+
+
+
+.function-link:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+

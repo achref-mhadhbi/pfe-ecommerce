@@ -1,0 +1,204 @@
+
+<div class="container">
+  <div class="row" style="margin-top: 20px">
+    <div class="col">
+      <p>
+        <span style="color: gray"> Accuiel > </span>
+        <span style="color: #bc012c"> Contact</span>
+      </p>
+    </div>
+  </div>
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      height: 400px;
+      margin-top: 20px;
+    "
+  >
+    <div style="width: 30%; height: 100%">
+      <img
+        src="assets/images/bymsContactPic.jpg"
+        alt=""
+        width="100%"
+        height=""
+      />
+    </div>
+    <div style="width: 30%; height: 100%">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.2931267183776!2d10.24046027578774!3d36.76353487225754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd360c0199d183%3A0x5e6ff2c53a9eaaf2!2sBYMS!5e0!3m2!1sfr!2stn!4v1699691200600!5m2!1sfr!2stn"
+        width="100%"
+        height="390"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>  
+    <div
+      style="width: 30%; background-color: #0a4585; height: 100%; display: grid"
+    >
+      <h3
+        style="
+          font-weight: bold;
+          color: white;
+          font-size: 20px;
+          margin-top: 20px;
+          margin-left: 20px;
+        "
+      >
+        Contact
+      </h3>
+      <div
+        style="
+          display: flex;
+          align-items: start;
+          justify-content: start;
+          margin-left: 20px;
+        "
+      >
+        <span style="color: #bc012c; font-size: 20px"
+          ><i class="fa fa-map-marker" aria-hidden="true"> </i>
+        </span>
+        <p style="color: white; margin-left: 20px; width: 190px">
+          9. rue du plastic - B.P 176 Z.I Sidi Rezig 2033 Megrine Tunisie
+        </p>
+      </div>
+      <div
+        style="
+          display: flex;
+          align-items: start;
+          justify-content: start;
+          margin-left: 20px;
+        "
+      >
+        <span style="color: #bc012c; font-size: 20px"
+          ><i class="fa fa-phone" aria-hidden="true"></i>
+        </span>
+        <p style="color: white; margin-left: 20px; width: 190px">
+          +216 71 42 82 72
+        </p>
+      </div>
+      <div
+        style="
+          display: flex;
+          align-items: start;
+          justify-content: start;
+          margin-left: 20px;
+        "
+      >
+        <span style="color: #bc012c; font-size: 20px"
+          ><i class="fa fa-envelope" aria-hidden="true"></i>
+        </span>
+        <p style="color: white; margin-left: 20px; width: 190px">
+          amine@byms.com.tn; <br />
+          commercial@byms.com.tn; <br />
+          byms@planet.tn
+        </p>
+      </div>
+      <div style="display: flex; justify-content: center; margin-left: 20px">
+        <div
+          style="
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+          "
+        >
+          <a href="#" class="link-to-item" title="linkedin"
+            ><i class="fa fa-linkedin" aria-hidden="true"></i
+          ></a>
+        </div>
+        <div
+          style="
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+          "
+        >
+          <a href="#" class="link-to-item" title="facebook"
+            ><i class="fa fa-facebook" aria-hidden="true"></i
+          ></a>
+        </div>
+        <div
+          style="
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+          "
+        >
+          <a href="#" class="link-to-item" title="instagram"
+            ><i class="fa fa-instagram" aria-hidden="true"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 20px; margin-bottom: 20px">
+    <div style="margin-top: 10px;margin-bottom: 30px;font-size: 25px; font-weight: bold; display: flex;justify-content: center;">
+      Contactez-nous
+    </div>
+    <form action="" #messageForm="ngForm">
+      <div
+        class="row g-3"
+        style="display: flex; justify-content: space-between"
+      >
+        <div class="col-5" style="display: grid; row-gap: 20px">
+          <input [(ngModel)]="nomPrenom" name="a"
+            style="font-size: 12px;height: 40px;"
+            type="text"
+            class="form-control"
+            placeholder="Nom & Prénom"
+            aria-label="Nom & Prénom"
+          />
+          <input [(ngModel)]="mail" name="b"
+            style="font-size: 12px;height: 40px;"
+            type="text"
+            class="form-control"
+            placeholder="Email"
+            aria-label="Email"
+          />
+          <input [(ngModel)]="tel" name="c"
+            style="font-size: 12px;height: 40px;"
+            type="text"
+            class="form-control"
+            placeholder="GSM"
+            aria-label="GSM"
+          />
+          <button 
+          (click)="sendMessage()"
+            class="btn"
+            style="background-color: #bc012c; font-size: 15px; color: white;width: 120px;height: 40px;" 
+          >
+            Envoyer
+          </button>
+        </div>
+        
+        <div class="col-5" style="display: grid">
+          <textarea [(ngModel)]="messageContent" name="d"
+            class="form-control"
+            style="height: 75%; font-size: 12px"
+            id="exampleFormControlTextarea1"
+            rows="3"
+            placeholder="Message"
+          ></textarea>
+        </div>
+      </div>
+      
+    </form>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+.rect {
+  height: 4px;
+  background-color: #0A4585;
+  position: relative;
+  overflow: hidden;
+}
+
+.rect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: #BC012C;
+  transition: left 0.8s;
+}
+
+.cont:hover .rect::before {
+  left: 0;
+}
+
+.cont:hover {
+  box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.403);
+  transition: 0.6s;
+}
+
+
+
+/* **************************************************** */
+
+
+.slider {
+  overflow: hidden;
+  width: 1260px; /* Set the width of the slider */
+  margin: 0 auto; /* Center the slider */
+}
+
+.slide-track {
+  display: flex;
+  animation: slide 30s linear infinite; /* Adjust the duration as needed */
+}
+
+.slide {
+  min-width: 1260px; /* Set the minimum width of each slide to the image width */
+  margin-right: 15px;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-520%); /* Move from right to left */
+  }
+}

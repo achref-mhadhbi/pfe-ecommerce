@@ -1,0 +1,13 @@
+.navbar-search {
+  display: flex;
+  align-items: center;
+}
+
+.search-field {
+  flex: 1;
+  margin-right: 4px; height: 48px;
+}
+
+button {
+  height: 100%;
+}

@@ -1,0 +1,18 @@
+# Backend
+backend/eCommerce/.idea/
+backend/eCommerce/target/
+backend/eCommerce/.settings/
+backend/eCommerce/.classpath
+backend/eCommerce/.project
+backend/eCommerce/HELP
+
+# Frontend
+frontend-fo/node_modules/
+frontend-fo/.angular/
+frontend-fo/.vscode/
+frontend-bo/node_modules/
+frontend-bo/.angular/
+frontend-bo/.vscode/
+
+# Logs
+*.log

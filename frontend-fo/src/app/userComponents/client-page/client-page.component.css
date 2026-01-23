@@ -1,0 +1,22 @@
+.rectangle{
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out; /* Add a smooth transition effect */
+  background-color: rgba(244, 243, 243, 0.501);
+
+}
+
+.rectangle:hover{
+  transform: scale(1.05); /* Increase the scale on hover */
+
+}
+
+.text{
+  font-weight: bold;
+
+}
+
+.icon{
+  margin-bottom: 15px;
+  font-size: 25px;
+}

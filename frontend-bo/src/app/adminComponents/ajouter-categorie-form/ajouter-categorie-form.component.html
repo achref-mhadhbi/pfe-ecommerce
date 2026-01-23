@@ -1,0 +1,18 @@
+<form class="container" style="width: 400px; height: 400px;" #ajouterCategorieForm="ngForm">
+  <div style="height: 80px;display: flex;align-items: center;justify-content: center; margin-top: 20px; font-size: 20px; color: white;background-color: #BC012C;margin-bottom: 20px;">
+    Ajouter une catégorie
+  </div>
+  <div class="form-group">
+    <label for="categorieName">Nom</label>
+    <input [(ngModel)]="nom" name="a" type="text" class="form-control" id="categorieName" placeholder="Entrez le nom de la categorie" required>
+  </div>
+  <div class="form-group">
+    <label for="categorieDescription">Description</label>
+    <textarea input [(ngModel)]="description" name="b" class="form-control" id="categorieDescription" rows="3" placeholder="Entrez la description du categorie"></textarea>
+  </div>
+
+  
+  
+
+  <button type="submit" class="btn " style="margin-bottom: 20px; background-color: #BC012C; color: white;" (click)="onAdd()" [disabled]="ajouterCategorieForm.invalid">Ajouter</button>
+</form>
